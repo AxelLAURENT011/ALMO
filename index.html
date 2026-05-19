@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FFD60A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ALMO">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="ALMO — Suivi de chantier et levée de réserves. Until it's done.">
+
+<title>ALMO · Suivi de chantier</title>
+
+<link rel="manifest" href="manifest.json">
+
+<!-- Favicons -->
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+<!-- Apple Touch Icons (iOS choisit la bonne taille et l'arrondit) -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="57x57" href="icons/apple-touch-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="icons/apple-touch-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="icons/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="icons/apple-touch-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="icons/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="icons/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180x180.png">
+<link rel="apple-touch-icon-precomposed" href="apple-touch-icon-precomposed.png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="ALMO · Suivi de chantier">
+<meta property="og:description" content="Suivi de chantier et levée de réserves. Until it's done.">
+<meta property="og:image" content="icons/social-preview.png">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bigA" viewBox="0 0 100 110">
+      <path d="M 50 8 L 92 102 L 70 102 L 50 56 L 30 102 L 8 102 Z M 36 78 L 64 78 L 60 88 L 40 88 Z" />
+    </symbol>
+  </defs>
+</svg>
+
+
+
+<!-- ============ HOME ============ -->
+<div id="screen-home" class="screen">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <svg width="28" height="32" viewBox="0 0 100 110"><use href="#bigA" fill="#0a0a0a"/></svg>
+      <div class="topbar-logo-text">ALMO</div>
+    </div>
+    <button class="icon-btn" onclick="goSearch()" aria-label="Rechercher">⌕</button>
+  </div>
+
+  <div class="hero-block">
+    <svg class="hero-bigA" viewBox="0 0 100 110"><use href="#bigA" fill="#0a0a0a"/></svg>
+    <div class="hero-tagline">UNTIL<br>IT'S <span class="underline">DONE.</span></div>
+    <div class="hero-sub">Suivi de chantier · Levée de réserves</div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-cell"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Projets</div></div>
+    <div class="stat-cell"><div class="stat-num" id="stat-reserves">0</div><div class="stat-label">Réserves</div></div>
+    <div class="stat-cell"><div class="stat-num" id="stat-levees">0</div><div class="stat-label">Levées</div></div>
+  </div>
+
+  <div class="section-header">
+    <div>
+      <div class="section-num">01 / PORTFOLIO</div>
+      <div class="section-title">Mes projets</div>
+    </div>
+    <div class="sort-link" onclick="toggleSort()" id="sort-link">Tri A-Z ↕</div>
+  </div>
+
+  <div class="projects-list" id="projects-list"></div>
+
+  <div id="home-empty" class="empty-state hidden">
+    <svg class="empty-A" viewBox="0 0 100 110"><use href="#bigA" fill="#fafafa"/></svg>
+    <div class="empty-title">Aucun projet</div>
+    <div class="empty-sub">Appuyez sur le bouton +<br>pour créer votre premier projet.</div>
+  </div>
+
+  <button class="fab" onclick="openNewProject()" aria-label="Nouveau projet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="square"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+</div>
+
+<!-- ============ PROJECT ============ -->
+<div id="screen-project" class="screen hidden">
+  <div class="proj-hero">
+    <div class="proj-hero-yellowstrip"></div>
+    <div id="proj-hero-bg" class="proj-hero-bg"></div>
+    <div class="proj-hero-overlay"></div>
+    <svg class="proj-hero-A" viewBox="0 0 100 110"><use href="#bigA" fill="#FFD60A"/></svg>
+    <div class="proj-hero-topbar">
+      <button class="icon-btn" onclick="goHome()" style="background:rgba(0,0,0,0.6);" aria-label="Retour">←</button>
+      <button class="icon-btn" onclick="openEditProject()" style="background:rgba(0,0,0,0.6);" aria-label="Modifier">✎</button>
+    </div>
+    <div class="proj-hero-content">
+      <div class="proj-hero-num" id="proj-hero-num">PROJECT N°01</div>
+      <div class="proj-hero-title" id="proj-hero-title"></div>
+      <div class="proj-hero-sub" id="proj-hero-sub"></div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(0)">Avancement</button>
+    <button class="tab-btn" onclick="switchTab(1)">Réserves</button>
+    <button class="tab-btn" onclick="switchTab(2)">Photos</button>
+    <button class="tab-btn" onclick="switchTab(3)">Plans</button>
+    <button class="tab-btn" onclick="switchTab(4)">Contrôles</button>
+    <button class="tab-btn" onclick="switchTab(5)">Compte rendu</button>
+  </div>
+
+  <!-- TAB 0 - AVANCEMENT -->
+  <div id="tab-0" class="tab-content">
+    <div class="big-pct-block">
+      <div class="big-pct-row">
+        <div class="big-pct-num" id="av-pct">0%</div>
+        <div class="big-pct-label">Avancement<br>global</div>
+      </div>
+      <div class="big-pct-bar"><div class="big-pct-bar-fill" id="av-bar-bottom" style="width:0%"></div></div>
+      <div class="slider-wrap">
+        <input type="range" class="slider" id="av-slider" min="0" max="100" value="0" oninput="updateAvancement(this.value)">
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-header">
+        <div class="block-title">Commentaire général</div>
+        <div class="block-edit" onclick="editComment()" id="comment-edit-link">Modifier ↗</div>
+      </div>
+      <div class="comment-display placeholder" id="comment-display" onclick="editComment()">Appuyer pour ajouter un commentaire d'avancement…</div>
+      <textarea class="comment-edit hidden" id="comment-edit" placeholder="Notez l'avancement, les observations importantes..."></textarea>
+      <div id="comment-actions" class="hidden" style="gap:8px;margin-top:10px;">
+        <button class="btn btn-ghost" onclick="cancelComment()">Annuler</button>
+        <button class="btn btn-yellow" onclick="saveComment()">Enregistrer</button>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-header">
+        <div class="block-title">Prochains contrôles</div>
+        <div class="block-edit" onclick="switchTab(4)">Voir tout ↗</div>
+      </div>
+      <div class="ctrl-list" id="controles-preview"></div>
+    </div>
+  </div>
+
+  <!-- TAB 1 - RESERVES -->
+  <div id="tab-1" class="tab-content hidden">
+    <div id="reserves-content"></div>
+    <div class="empty-state hidden" id="reserves-empty">
+      <svg class="empty-A" viewBox="0 0 100 110"><use href="#bigA" fill="#34C759"/></svg>
+      <div class="empty-title">Zéro réserve</div>
+      <div class="empty-sub">Aucune réserve sur ce projet.<br>Ajoutez-en une avec le bouton +.</div>
+    </div>
+  </div>
+
+  <!-- TAB 2 - PHOTOS -->
+  <div id="tab-2" class="tab-content hidden">
+    <div class="photo-grid" id="proj-photos-grid"></div>
+    <div class="empty-state hidden" id="photos-empty">
+      <svg class="empty-A" viewBox="0 0 100 110"><use href="#bigA" fill="#fafafa"/></svg>
+      <div class="empty-title">Aucune photo</div>
+      <div class="empty-sub">Ajoutez les photos générales<br>du projet avec le bouton +.</div>
+    </div>
+  </div>
+
+  <!-- TAB 3 - PLANS -->
+  <div id="tab-3" class="tab-content hidden">
+    <div class="plans-list" id="plans-list"></div>
+    <div class="empty-state hidden" id="plans-empty">
+      <svg class="empty-A" viewBox="0 0 100 110"><use href="#bigA" fill="#0A84FF"/></svg>
+      <div class="empty-title">Aucun plan</div>
+      <div class="empty-sub">Importez les plans du chantier<br>(architecte, BET…) avec le bouton +.</div>
+    </div>
+  </div>
+
+  <!-- TAB 4 - CONTROLES -->
+  <div id="tab-4" class="tab-content hidden">
+    <div class="ctrl-list" id="controles-list"></div>
+    <div class="empty-state hidden" id="controles-empty">
+      <svg class="empty-A" viewBox="0 0 100 110"><use href="#bigA" fill="#fafafa"/></svg>
+      <div class="empty-title">Aucun contrôle</div>
+      <div class="empty-sub">Ajoutez vos points de contrôle<br>avec le bouton +.</div>
+    </div>
+  </div>
+
+  <!-- TAB 5 - COMPTE RENDU -->
+  <div id="tab-5" class="tab-content hidden">
+    <div class="cr-intro">
+      <div class="cr-intro-icon">📄</div>
+      <div class="cr-intro-title">Compte<br>rendu PDF</div>
+      <div class="cr-intro-sub">Générez un rapport complet du projet, prêt à être envoyé par mail au client ou aux entreprises.</div>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;color:var(--gray-text);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Contenu à inclure</div>
+    <div class="cr-opt-list" id="cr-opts">
+      <div class="cr-opt checked" data-section="cover" onclick="toggleCrOpt(this)">
+        <div class="cr-opt-check">✓</div>
+        <div class="cr-opt-text">
+          <div class="cr-opt-title">Page de garde</div>
+          <div class="cr-opt-desc">Nom, client, statut, date du jour</div>
+        </div>
+      </div>
+      <div class="cr-opt checked" data-section="summary" onclick="toggleCrOpt(this)">
+        <div class="cr-opt-check">✓</div>
+        <div class="cr-opt-text">
+          <div class="cr-opt-title">Synthèse & avancement</div>
+          <div class="cr-opt-desc">Pourcentage, commentaire général</div>
+        </div>
+      </div>
+      <div class="cr-opt checked" data-section="reserves" onclick="toggleCrOpt(this)">
+        <div class="cr-opt-check">✓</div>
+        <div class="cr-opt-text">
+          <div class="cr-opt-title">Réserves</div>
+          <div class="cr-opt-desc">À lever + levées, avec photos</div>
+        </div>
+        <div class="cr-opt-count" id="cr-count-reserves">—</div>
+      </div>
+      <div class="cr-opt checked" data-section="controles" onclick="toggleCrOpt(this)">
+        <div class="cr-opt-check">✓</div>
+        <div class="cr-opt-text">
+          <div class="cr-opt-title">Points de contrôle</div>
+          <div class="cr-opt-desc">Planning et responsables</div>
+        </div>
+        <div class="cr-opt-count" id="cr-count-controles">—</div>
+      </div>
+      <div class="cr-opt checked" data-section="photos" onclick="toggleCrOpt(this)">
+        <div class="cr-opt-check">✓</div>
+        <div class="cr-opt-text">
+          <div class="cr-opt-title">Photos du projet</div>
+          <div class="cr-opt-desc">Galerie complète avec légendes</div>
+        </div>
+        <div class="cr-opt-count" id="cr-count-photos">—</div>
+      </div>
+      <div class="cr-opt" data-section="plans" onclick="toggleCrOpt(this)">
+        <div class="cr-opt-check"></div>
+        <div class="cr-opt-text">
+          <div class="cr-opt-title">Plans</div>
+          <div class="cr-opt-desc">Plans du chantier en annexe</div>
+        </div>
+        <div class="cr-opt-count" id="cr-count-plans">—</div>
+      </div>
+    </div>
+
+    <div class="cr-recipient">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label">Destinataire (optionnel)</label>
+        <input type="email" class="form-input" id="cr-email" placeholder="client@email.com">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label">Message personnalisé</label>
+        <textarea class="form-textarea" id="cr-message" placeholder="Bonjour, veuillez trouver ci-joint le compte rendu de chantier..."></textarea>
+      </div>
+    </div>
+
+    <div class="cr-actions">
+      <button class="cr-btn-big" onclick="generatePDF()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="square">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <line x1="14" y1="2" x2="14" y2="8"/><line x1="20" y1="8" x2="14" y2="8"/>
+        </svg>
+        Générer le PDF
+      </button>
+      <button class="cr-btn-secondary" onclick="previewPDF()">Aperçu rapide</button>
+    </div>
+
+    <div id="cr-loading" class="cr-loading hidden">
+      <div class="cr-loading-text">Génération du compte rendu…</div>
+      <div class="cr-progress"><div class="cr-progress-fill"></div></div>
+    </div>
+
+    <div id="cr-success" class="cr-success hidden">
+      <div class="cr-success-text" id="cr-success-text">✓ PDF généré avec succès</div>
+      <div style="display:flex;gap:6px;margin-top:10px;">
+        <button class="cr-btn-mail" onclick="downloadPDF()">↓ Télécharger</button>
+        <button class="cr-btn-mail" onclick="sendByMail()">✉ Envoyer par mail</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" id="proj-fab" onclick="fabAction()" aria-label="Ajouter">
+    <span class="fab-label" id="fab-label"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="square"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div id="modal-project" class="modal-overlay hidden">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-num" id="modal-proj-num">NOUVEAU</div>
+    <div class="modal-title" id="modal-proj-title">Projet</div>
+    <button class="modal-close" onclick="closeModal('modal-project')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Nom du projet *</label><input type="text" class="form-input" id="input-proj-name" placeholder="Villa Dupont – Maisons-Alfort"></div>
+    <div class="form-group"><label class="form-label">Adresse</label><input type="text" class="form-input" id="input-proj-addr" placeholder="12 rue des Acacias, 94700"></div>
+    <div class="form-group"><label class="form-label">Maître d'ouvrage</label><input type="text" class="form-input" id="input-proj-client" placeholder="Nom du client"></div>
+    <div class="form-group"><label class="form-label">Statut</label>
+      <select class="form-select" id="input-proj-status">
+        <option value="en_cours">En cours</option><option value="planifie">Planifié</option>
+        <option value="reception">Réception</option><option value="clos">Clos</option>
+      </select>
+    </div>
+
+    <!-- PHOTO DE COUVERTURE -->
+    <div class="form-group">
+      <label class="form-label">Photo de couverture</label>
+      <div id="cover-preview-wrap" class="cover-preview-wrap hidden">
+        <img id="cover-preview" alt="">
+        <button type="button" class="cover-remove" onclick="removeCover()" aria-label="Retirer la photo">✕</button>
+      </div>
+      <div id="cover-upload-area" class="photo-upload-area" onclick="triggerPhotoUpload('cover-input')">
+        <div class="photo-upload-icon">🖼</div>
+        <div class="photo-upload-text">Ajouter une photo</div>
+        <div style="font-size:10px;color:var(--gray-text);margin-top:4px;font-weight:600;">Optionnel · remplace la couleur unie</div>
+      </div>
+      <input type="file" id="cover-input" accept="image/*" style="display:none" onchange="handleCoverUpload(event)">
+    </div>
+
+    <div class="form-group"><label class="form-label">Icône</label>
+      <div class="emoji-picker">
+        <div class="emoji-opt selected" data-emoji="🏗️" onclick="selectEmoji('🏗️')">🏗️</div>
+        <div class="emoji-opt" data-emoji="🏠" onclick="selectEmoji('🏠')">🏠</div>
+        <div class="emoji-opt" data-emoji="🏢" onclick="selectEmoji('🏢')">🏢</div>
+        <div class="emoji-opt" data-emoji="🏭" onclick="selectEmoji('🏭')">🏭</div>
+        <div class="emoji-opt" data-emoji="🏪" onclick="selectEmoji('🏪')">🏪</div>
+        <div class="emoji-opt" data-emoji="🏨" onclick="selectEmoji('🏨')">🏨</div>
+        <div class="emoji-opt" data-emoji="🛖" onclick="selectEmoji('🛖')">🛖</div>
+        <div class="emoji-opt" data-emoji="🔧" onclick="selectEmoji('🔧')">🔧</div>
+        <div class="emoji-opt" data-emoji="⚡" onclick="selectEmoji('⚡')">⚡</div>
+        <div class="emoji-opt" data-emoji="🚿" onclick="selectEmoji('🚿')">🚿</div>
+        <div class="emoji-opt" data-emoji="🌿" onclick="selectEmoji('🌿')">🌿</div>
+        <div class="emoji-opt" data-emoji="🏊" onclick="selectEmoji('🏊')">🏊</div>
+        <div class="emoji-opt" data-emoji="🅿️" onclick="selectEmoji('🅿️')">🅿️</div>
+        <div class="emoji-opt" data-emoji="🛣️" onclick="selectEmoji('🛣️')">🛣️</div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Couleur</label>
+      <div class="color-picker">
+        <div class="color-opt selected" data-color="#FFD60A" style="background:#FFD60A" onclick="selectColor('#FFD60A')"></div>
+        <div class="color-opt" data-color="#FF3B30" style="background:#FF3B30" onclick="selectColor('#FF3B30')"></div>
+        <div class="color-opt" data-color="#0A84FF" style="background:#0A84FF" onclick="selectColor('#0A84FF')"></div>
+        <div class="color-opt" data-color="#34C759" style="background:#34C759" onclick="selectColor('#34C759')"></div>
+        <div class="color-opt" data-color="#AF52DE" style="background:#AF52DE" onclick="selectColor('#AF52DE')"></div>
+        <div class="color-opt" data-color="#FF9500" style="background:#FF9500" onclick="selectColor('#FF9500')"></div>
+        <div class="color-opt" data-color="#5AC8FA" style="background:#5AC8FA" onclick="selectColor('#5AC8FA')"></div>
+        <div class="color-opt" data-color="#FF2D55" style="background:#FF2D55" onclick="selectColor('#FF2D55')"></div>
+        <div class="color-opt" data-color="#1A1A1A" style="background:#1A1A1A" onclick="selectColor('#1A1A1A')"></div>
+      </div>
+    </div>
+    <div id="delete-project-row" class="hidden"><div class="danger-link" onclick="deleteCurrentProject()">✕ Supprimer ce projet</div></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-yellow" onclick="saveProject()" id="save-proj-btn">Créer ↗</button>
+  </div>
+</div>
+</div>
+
+<div id="modal-reserve" class="modal-overlay hidden">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-num">NOUVELLE</div>
+    <div class="modal-title">Réserve</div>
+    <button class="modal-close" onclick="closeModal('modal-reserve')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Localisation *</label><input type="text" class="form-input" id="input-res-loc" placeholder="Salle de bain R+1, Façade Nord..."></div>
+    <div class="form-group"><label class="form-label">Lot</label>
+      <select class="form-select" id="input-res-lot">
+        <option>Gros œuvre</option><option>Menuiserie</option><option>Plomberie</option>
+        <option>Électricité</option><option>Carrelage</option><option>Peinture</option>
+        <option>Isolation</option><option>Chauffage</option><option>VRD</option><option>Autre</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="input-res-desc" placeholder="Nature du défaut, impact..."></textarea></div>
+    <div class="form-group"><label class="form-label">Priorité</label>
+      <select class="form-select" id="input-res-prio">
+        <option value="haute">Haute – Bloquant</option>
+        <option value="moyenne" selected>Moyenne – À traiter</option>
+        <option value="basse">Basse – Mineure</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Photo</label>
+      <div class="photo-upload-area" onclick="triggerPhotoUpload('res-photo')">
+        <div class="photo-upload-icon">▢</div>
+        <div class="photo-upload-text">Sélectionner / prendre une photo</div>
+        <img class="photo-preview" id="res-photo-preview">
+      </div>
+      <input type="file" id="res-photo" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event,'res-photo-preview','res-photo-data')">
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-yellow" onclick="saveReserve()">Ajouter ↗</button>
+  </div>
+</div>
+</div>
+
+<div id="modal-controle" class="modal-overlay hidden">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-num">NOUVEAU</div>
+    <div class="modal-title">Point de contrôle</div>
+    <button class="modal-close" onclick="closeModal('modal-controle')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Intitulé *</label><input type="text" class="form-input" id="input-ctrl-name" placeholder="Vérification étanchéité toiture"></div>
+    <div class="form-group"><label class="form-label">Date prévue</label><input type="date" class="form-input" id="input-ctrl-date"></div>
+    <div class="form-group"><label class="form-label">Responsable</label><input type="text" class="form-input" id="input-ctrl-resp" placeholder="SOCOTEC, Architecte..."></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-yellow" onclick="saveControle()">Ajouter ↗</button>
+  </div>
+</div>
+</div>
+
+<div id="modal-view-reserve" class="modal-overlay hidden">
+<div class="modal">
+  <div id="view-res-photo-container"><img id="view-res-photo" style="width:100%;max-height:240px;object-fit:cover;display:none;"></div>
+  <div class="modal-header">
+    <div class="modal-header-num" id="view-res-meta-top">RÉSERVE</div>
+    <div class="modal-title" id="view-res-loc"></div>
+    <button class="modal-close" onclick="closeModal('modal-view-reserve')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
+      <span id="view-res-prio-tag" class="tag"></span>
+      <span id="view-res-lot-tag" class="tag tag-outline"></span>
+    </div>
+    <div style="font-size:14px;line-height:1.6;color:var(--white);" id="view-res-desc"></div>
+    <div id="view-res-levee-info" class="info-box hidden">✓ Réserve levée</div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" onclick="deleteCurrentReserve()">✕</button>
+    <button class="btn btn-yellow" id="view-lever-btn" onclick="leverCurrentReserve()">Lever ↗</button>
+  </div>
+</div>
+</div>
+
+<div id="modal-photo" class="modal-overlay hidden">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-num">NOUVELLE</div>
+    <div class="modal-title">Photo</div>
+    <button class="modal-close" onclick="closeModal('modal-photo')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <div class="photo-upload-area" onclick="triggerPhotoUpload('proj-photo-input')">
+        <div class="photo-upload-icon">▢</div>
+        <div class="photo-upload-text">Sélectionner / prendre une photo</div>
+        <img class="photo-preview" id="proj-photo-preview">
+      </div>
+      <input type="file" id="proj-photo-input" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event,'proj-photo-preview','proj-photo-data')">
+    </div>
+    <div class="form-group"><label class="form-label">Légende</label><input type="text" class="form-input" id="proj-photo-caption" placeholder="Description..."></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-yellow" onclick="saveProjPhoto()">Ajouter ↗</button>
+  </div>
+</div>
+</div>
+
+<div id="modal-plan" class="modal-overlay hidden">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-num">NOUVEAU</div>
+    <div class="modal-title">Plan</div>
+    <button class="modal-close" onclick="closeModal('modal-plan')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Nom du plan *</label><input type="text" class="form-input" id="input-plan-name" placeholder="Plan masse, Coupe AA, RDC..."></div>
+    <div class="form-group"><label class="form-label">Catégorie</label>
+      <select class="form-select" id="input-plan-cat">
+        <option>Plan masse</option><option>Plan de niveau</option><option>Coupe</option>
+        <option>Façade</option><option>Plan d'exécution</option><option>Détail</option>
+        <option>Plan VRD</option><option>Plan réseaux</option><option>Autre</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Échelle / Version</label><input type="text" class="form-input" id="input-plan-version" placeholder="1/100 · Indice C · 03/2026"></div>
+    <div class="form-group"><label class="form-label">Fichier (image ou PDF) *</label>
+      <div class="photo-upload-area" onclick="triggerPhotoUpload('plan-file-input')">
+        <div class="photo-upload-icon">▦</div>
+        <div class="photo-upload-text">Sélectionner un fichier</div>
+        <img class="photo-preview" id="plan-file-preview">
+      </div>
+      <input type="file" id="plan-file-input" accept="image/*,application/pdf" style="display:none" onchange="handlePlanUpload(event)">
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-yellow" onclick="savePlan()">Ajouter ↗</button>
+  </div>
+</div>
+</div>
+
+<div id="modal-view-plan" class="modal-overlay hidden">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-header-num" id="view-plan-cat">PLAN</div>
+    <div class="modal-title" id="view-plan-name"></div>
+    <button class="modal-close" onclick="closeModal('modal-view-plan')">✕</button>
+  </div>
+  <div class="plan-viewer">
+    <img id="view-plan-img" style="display:none;">
+    <div id="view-plan-fallback" style="padding:40px 20px;color:var(--gray-text);font-size:13px;font-weight:600;" class="hidden">📄 Fichier PDF</div>
+  </div>
+  <div class="modal-body">
+    <div style="font-size:12px;font-weight:700;color:var(--gray-text);letter-spacing:1px;text-transform:uppercase;" id="view-plan-version"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" onclick="deleteCurrentPlan()">✕</button>
+    <button class="btn btn-yellow" onclick="closeModal('modal-view-plan')">Fermer</button>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+
+<script>
+// Service worker registration
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed', err));
+  });
+}
+</script>
+</body>
+</html>
